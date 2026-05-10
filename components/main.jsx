@@ -11,25 +11,20 @@ export default function Main() {
             <div>
                 <p>{QuizData[index].q}</p> 
             </div>
+
             <form action={answer} id="quiz-form">
             {
                 (QuizData[index].options).map((option) => (
                     <div key={option} >
-                        <input type="radio" value={option} name="choice" />
+                        <input type="radio" value={option} name="choice" required/>
                         <label>{option}</label>
                     </div>
                 
                 ))
             }
             </form>
-           <Button  
-                Previous={Previous} 
-                Next={Next} 
-                index={index}
-                QuizData={QuizData}
-                answer={answer}
-                userAns={userAns}
-            />
+
+           <Button />
         </main>
        
         

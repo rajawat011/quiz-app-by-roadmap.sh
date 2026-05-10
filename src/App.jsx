@@ -10,7 +10,6 @@ const DataContext = createContext()
 function App() {
 
   const [index, setIndex] = useState(0)
-
   const [userAns , setUserAns] =useState([])
 
 
@@ -24,8 +23,15 @@ function App() {
 
   function answer(formData) {
     const userguess = formData.get("choice")
-    setUserAns ( prev => [...userAns, `${userguess}`])
+    setUserAns ( prev => [
+      ...prev,  
+      {
+        a: userguess,
+        id: QuizData[index].id
+      }
+    ])
   }
+
    
   return (
     <>  
