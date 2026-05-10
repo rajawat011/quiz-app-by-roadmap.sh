@@ -1,30 +1,37 @@
+import { useContext, useState } from "react";
 
-import Questions from "../public/data/question.jsx";
-import Options from "../public/data/option.jsx";
+import Button from "./buttons.jsx";
+import { DataContext} from "../src/App.jsx";
 
-export default function Main({index = 1}) {
-    console.log(Options)
+export default function Main() {
+    const { QuizData, index, Previous, Next, answer, userAns} = useContext(DataContext)
 
     return (
         <main>
             <div>
-                <p>{Questions[index].q}</p> 
+                <p>{QuizData[index].q}</p> 
             </div>
-            <form>
+            <form action={answer} id="quiz-form">
             {
-                Object.values(Options[index]).map((option) => (
-                    <>
+                (QuizData[index].options).map((option) => (
+                    <div key={option} >
                         <input type="radio" value={option} name="choice" />
                         <label>{option}</label>
-                    </>
-                  
-        
+                    </div>
+                
                 ))
             }
             </form>
-           
-
+           <Button  
+                Previous={Previous} 
+                Next={Next} 
+                index={index}
+                QuizData={QuizData}
+                answer={answer}
+                userAns={userAns}
+            />
         </main>
+       
         
     )
 }
